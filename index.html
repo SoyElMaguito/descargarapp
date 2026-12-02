@@ -1,819 +1,339 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meyaj — Conecta con el trabajo que necesitas | Mérida, Yucatán</title>
-    <meta name="description"
-        content="Meyaj es la app que conecta a personas que necesitan servicios del hogar con trabajadores calificados en Mérida, Yucatán. Publica, conecta y trabaja sin complicaciones.">
-    <meta property="og:title" content="Meyaj — Conecta con el trabajo que necesitas">
-    <meta property="og:description"
-        content="La app que conecta a personas con prestadores de servicios en Mérida, Yucatán. Descarga el APK gratis.">
-    <meta property="og:type" content="website">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meyaj | Conecta, trabaja y crece</title>
+  <meta name="description" content="Meyaj conecta a personas que necesitan servicios con trabajadores de su comunidad en Mérida, Yucatán.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --orange: #e87919;
+      --orange-dark: #a94c08;
+      --ink: #202833;
+      --muted: #596575;
+      --paper: #fffdf9;
+      --soft: #f4eee6;
+      --line: #e5ddd3;
+      --green: #28664e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body {
+      font-family: Inter, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(1060px, calc(100% - 40px)); margin: auto; }
+    .site-header {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      min-height: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 22px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; font-weight: 700; }
+    .brand img { width: 42px; height: 42px; object-fit: contain; }
+    .brand span { color: var(--orange-dark); }
+    .nav-links { display: flex; align-items: center; gap: 22px; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: .92rem; font-weight: 600; }
+    .nav-links a:hover { color: var(--orange-dark); }
+    .button {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      border: 1px solid var(--orange);
+      border-radius: 7px;
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: .92rem;
+      transition: background .2s;
+    }
+    .button:hover { background: var(--orange-dark); border-color: var(--orange-dark); }
+    .button-outline { background: transparent; color: var(--orange-dark); }
+    .button-outline:hover { color: #fff; }
+    .menu-button { display: none; border: 1px solid var(--line); background: white; border-radius: 6px; padding: 8px 11px; font-size: 1.1rem; }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-        rel="stylesheet">
+    .hero { padding: 68px 0 64px; background: var(--soft); }
+    .hero-content { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 45px; }
+    .location-tag {
+      display: inline-block;
+      background: #fff;
+      color: var(--green);
+      border: 1px solid #d8e5dc;
+      border-radius: 5px;
+      padding: 5px 10px;
+      font-size: .82rem;
+      font-weight: 600;
+      margin-bottom: 17px;
+    }
+    h1, h2, h3 { line-height: 1.2; }
+    h1 { font-size: clamp(2.2rem, 4.5vw, 3.55rem); margin-bottom: 18px; max-width: 650px; }
+    h1 span { color: var(--orange-dark); }
+    .hero p { max-width: 590px; color: var(--muted); font-size: 1.05rem; margin-bottom: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+    .small-note { color: var(--muted); font-size: .85rem; }
+    .hero-logo {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 32px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 300px;
+    }
+    .hero-logo img { width: min(230px, 75%); height: auto; object-fit: contain; }
 
-    <style>
+    .quick-info { background: var(--ink); color: white; padding: 22px 0; }
+    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; text-align: center; }
+    .quick-grid strong { display: block; color: #ffbd7d; font-size: 1.65rem; }
+    .quick-grid span { font-size: .86rem; color: #f0f0f0; }
 
-:root {
-  --bg: #f7f8fa;
-  --surface: #ffffff;
-  --surface-soft: #eef2f5;
-  --text: #17212b;
-  --muted: #536170;
-  --line: #d9e0e6;
-  --orange: #e87518;
-  --orange-dark: #a94708;
-  --green: #176b50;
-  --radius: 18px;
-  --nav-h: 72px;
-}
-* { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior:smooth; scroll-padding-top:calc(var(--nav-h) + 18px); }
-body {
-  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  background:var(--bg); color:var(--text); line-height:1.65;
-  -webkit-font-smoothing:antialiased; overflow-x:hidden;
-}
-::selection { background:#f8c99f; color:#17212b; }
-img { max-width:100%; display:block; }
-a { color:inherit; text-decoration:none; }
-.container { width:min(1120px, calc(100% - 44px)); margin-inline:auto; }
-h1,h2,h3 { font-family:"Space Grotesk", Inter, sans-serif; letter-spacing:-.035em; line-height:1.12; }
-.btn {
-  display:inline-flex; align-items:center; justify-content:center; gap:10px;
-  padding:13px 22px; border:1px solid transparent; border-radius:10px;
-  font:600 .96rem "Space Grotesk",sans-serif; cursor:pointer;
-  transition:background .2s, transform .2s, border-color .2s;
-}
-.btn svg { width:18px; height:18px; flex-shrink:0; }
-.btn-primary { background:var(--orange); color:#fff; }
-.btn-primary:hover { background:var(--orange-dark); transform:translateY(-2px); }
-.btn-sm { padding:10px 16px; font-size:.88rem; }
-.nav {
-  position:fixed; inset:0 0 auto; height:var(--nav-h); z-index:100;
-  background:rgba(247,248,250,.94); border-bottom:1px solid transparent;
-  transition:border-color .2s, box-shadow .2s;
-}
-.nav.scrolled { border-bottom-color:var(--line); box-shadow:0 4px 18px #17212b0b; }
-.nav-inner { height:100%; display:flex; align-items:center; justify-content:space-between; gap:24px; }
-.brand { display:flex; align-items:center; gap:10px; font:700 1.3rem "Space Grotesk",sans-serif; }
-.brand-logo { width:38px; height:38px; border-radius:10px; object-fit:cover; }
-.brand-name span { color:var(--orange-dark); }
-.nav-links { display:flex; align-items:center; gap:8px; list-style:none; }
-.nav-links a:not(.btn) { padding:9px 12px; border-radius:8px; color:var(--muted); font-size:.92rem; font-weight:600; }
-.nav-links a:not(.btn):hover { color:var(--text); background:var(--surface-soft); }
-.nav-cta { margin-left:8px; }
-.menu-btn { display:none; background:var(--surface); border:1px solid var(--line); border-radius:9px; width:42px; height:42px; color:var(--text); align-items:center; justify-content:center; }
-.menu-btn svg { width:21px; height:21px; }
-.menu-btn .icon-close { display:none; }
-.menu-btn.open .icon-open { display:none; }
-.menu-btn.open .icon-close { display:block; }
+    section { padding: 68px 0; }
+    .section-title { text-align: center; max-width: 680px; margin: 0 auto 35px; }
+    .section-title .overline { color: var(--orange-dark); text-transform: uppercase; letter-spacing: .09em; font-size: .78rem; font-weight: 700; }
+    .section-title h2 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 8px 0 12px; }
+    .section-title p { color: var(--muted); }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .simple-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 22px;
+    }
+    .simple-card h3 { font-size: 1.08rem; margin: 10px 0 7px; }
+    .simple-card p { color: var(--muted); font-size: .91rem; }
+    .card-icon {
+      width: 39px; height: 39px; border-radius: 8px;
+      display: grid; place-items: center;
+      background: #fff0df; color: var(--orange-dark);
+      font-size: 1.2rem;
+    }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step-number { color: var(--orange-dark); font-size: 1.8rem; font-weight: 700; }
+    .steps .simple-card { border-top: 3px solid var(--orange); }
+    .categories { background: var(--soft); }
+    .categories-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .category {
+      text-align: center; padding: 19px 12px;
+      background: #fff; border: 1px solid var(--line); border-radius: 8px;
+    }
+    .category .card-icon { margin: 0 auto 9px; }
+    .category strong { display: block; font-size: .95rem; }
+    .category small { display: block; color: var(--muted); margin-top: 3px; font-size: .78rem; }
 
-.hero { padding:calc(var(--nav-h) + 78px) 0 82px; background:#fff; }
-.hero-bg { display:none; }
-.hero-inner { display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:58px; }
-.badge { display:inline-flex; align-items:center; gap:9px; padding:7px 12px; border-radius:999px; background:#fff3e8; color:#873c0a; font-size:.82rem; font-weight:700; margin-bottom:22px; }
-.badge-dot { width:8px; height:8px; border-radius:50%; background:var(--green); }
-.hero h1 { max-width:620px; font-size:clamp(2.55rem,5vw,4.25rem); margin-bottom:20px; }
-.gradient-text { color:var(--orange-dark); }
-.hero-sub { max-width:530px; color:var(--muted); font-size:1.08rem; margin-bottom:28px; }
-.hero-cta { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
-.hero-note { color:var(--muted); font-size:.86rem; }
-.hero-visual { display:flex; justify-content:center; position:relative; }
-.phone-wrap { position:relative; }
-.phone {
-  width:286px; padding:10px; border:1px solid #cbd3da; border-radius:34px;
-  background:#17212b; box-shadow:0 24px 60px #17212b24; transform:rotate(1.5deg);
-}
-.phone-notch { position:absolute; z-index:3; top:19px; left:50%; transform:translateX(-50%); width:86px; height:21px; border-radius:20px; background:#17212b; }
-.phone-screen { height:550px; padding:18px 14px 14px; border-radius:26px; background:#f7f8fa; display:flex; flex-direction:column; gap:13px; overflow:hidden; }
-.app-status { display:flex; justify-content:space-between; padding:0 7px; margin-top:7px; color:var(--muted); font-size:.68rem; font-weight:700; }
-.app-header { display:flex; align-items:center; gap:10px; }
-.app-logo { width:38px; height:38px; border-radius:10px; object-fit:cover; }
-.app-header strong { display:block; font-size:.94rem; }
-.app-header small { color:var(--muted); font-size:.72rem; }
-.app-avatar { margin-left:auto; width:32px; height:32px; border-radius:50%; background:var(--orange); display:grid; place-items:center; color:#fff; font-weight:700; }
-.app-search { background:#fff; border:1px solid var(--line); border-radius:9px; padding:9px 11px; color:var(--muted); font-size:.78rem; }
-.app-chips { display:flex; gap:6px; overflow:hidden; }
-.chip { padding:5px 10px; border-radius:30px; background:#fff; border:1px solid var(--line); color:var(--muted); font-size:.68rem; white-space:nowrap; }
-.chip-active { background:var(--orange); border-color:var(--orange); color:#fff; }
-.app-card { display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--line); border-radius:11px; padding:10px; }
-.app-card-icon { width:36px; height:36px; border-radius:9px; display:grid; place-items:center; flex-shrink:0; }
-.icon-orange { background:#fff0e2; } .icon-green { background:#e5f3ed; } .icon-blue { background:#e8f0fa; }
-.app-card strong { display:block; font-size:.76rem; }
-.app-card small { color:var(--muted); font-size:.66rem; }
-.app-price { margin-left:auto; color:var(--green); font-size:.78rem; font-weight:800; white-space:nowrap; }
-.app-tabbar { margin-top:auto; display:flex; justify-content:space-around; align-items:center; padding:10px; background:#fff; border:1px solid var(--line); border-radius:30px; }
-.app-tabbar .tab-active { background:var(--orange); color:#fff; border-radius:30px; padding:4px 15px; }
-.float-card { position:absolute; display:flex; align-items:center; gap:9px; padding:10px 13px; background:#fff; border:1px solid var(--line); border-radius:11px; box-shadow:0 8px 24px #17212b16; font-size:.78rem; font-weight:700; }
-.fc-icon { width:27px; height:27px; border-radius:8px; display:grid; place-items:center; background:#e5f3ed; color:var(--green); }
-.float-card-1 { top:85px; left:-72px; }
-.float-card-2 { bottom:72px; right:-65px; }
-.float-card-2 .fc-icon { background:#fff0e2; color:var(--orange-dark); }
+    .download-area { padding-top: 65px; }
+    .download-box {
+      background: var(--ink); color: white; border-radius: 12px;
+      padding: 42px 25px; text-align: center;
+    }
+    .download-box h2 { font-size: clamp(1.7rem, 3vw, 2.25rem); margin-bottom: 10px; }
+    .download-box p { color: #e5e8eb; margin: 0 auto 20px; max-width: 600px; }
+    .qr-image { width: 160px; height: 160px; background: white; padding: 8px; border-radius: 7px; margin: 0 auto 13px; }
+    .download-box .button { margin-top: 7px; }
+    .download-box .small-note { color: #e5e8eb; margin-top: 15px; }
 
-.stats { background:#17212b; color:#fff; }
-.stats-grid { display:grid; grid-template-columns:repeat(4,1fr); padding:30px 0; gap:18px; }
-.stat { text-align:center; }
-.stat + .stat { border-left:1px solid #ffffff30; }
-.stat-value { color:#ffb36e; font:700 clamp(1.8rem,3vw,2.5rem) "Space Grotesk",sans-serif; line-height:1.15; }
-.stat-label { color:#e0e6eb; font-size:.85rem; margin-top:5px; }
-section { padding:82px 0; }
-.section-head { max-width:650px; text-align:center; margin:0 auto 44px; }
-.eyebrow { display:inline-block; color:var(--orange-dark); font:700 .78rem "Space Grotesk",sans-serif; letter-spacing:.12em; text-transform:uppercase; margin-bottom:12px; }
-.section-head h2 { font-size:clamp(1.85rem,3.5vw,2.65rem); margin-bottom:13px; }
-.section-head p { color:var(--muted); font-size:1rem; }
-.features-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-.feature-card,.step-card,.category-card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); }
-.feature-card { padding:25px 23px; transition:transform .2s,border-color .2s; }
-.feature-card:hover,.step-card:hover,.category-card:hover { transform:translateY(-3px); border-color:#e6a36c; }
-.feature-icon { width:45px; height:45px; display:grid; place-items:center; border-radius:11px; background:#fff0e2; color:var(--orange-dark); margin-bottom:17px; }
-.feature-card:nth-child(even) .feature-icon { background:#e5f3ed; color:var(--green); }
-.feature-icon svg { width:22px; height:22px; }
-.feature-card h3 { font-size:1.1rem; margin-bottom:8px; }
-.feature-card p,.step-card p { color:var(--muted); font-size:.9rem; }
-.steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-.step-card { padding:28px 24px; transition:transform .2s,border-color .2s; }
-.step-num { color:#d66b1b; font:700 2.6rem "Space Grotesk",sans-serif; opacity:.75; margin-bottom:14px; }
-.step-card h3 { font-size:1.13rem; margin-bottom:9px; }
-.categories-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-.category-card { text-align:center; padding:22px 14px; transition:transform .2s,border-color .2s; }
-.category-icon { width:46px; height:46px; display:grid; place-items:center; margin:0 auto 12px; border-radius:12px; background:var(--surface-soft); color:var(--orange-dark); }
-.category-icon svg { width:22px; height:22px; }
-.category-card strong { font:600 .95rem "Space Grotesk",sans-serif; }
-.category-card span { display:block; color:var(--muted); font-size:.78rem; margin-top:4px; }
-.download-section { padding-top:35px; padding-bottom:95px; }
-.download-card { background:#17212b; color:#fff; border-radius:22px; padding:56px 28px; text-align:center; }
-.download-card .eyebrow { color:#ffb36e; }
-.download-card h2 { font-size:clamp(1.8rem,3.4vw,2.5rem); margin-bottom:12px; }
-.download-card > p { color:#e0e6eb; margin-bottom:28px; }
-.qr-container { display:flex; flex-direction:column; align-items:center; gap:12px; margin-bottom:28px; }
-.qr-code { width:180px; height:180px; padding:9px; border-radius:12px; background:#fff; }
-.qr-hint { color:#e0e6eb; font-size:.9rem; }
-.qr-hint strong { color:#fff; }
-.download-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; }
-.download-note { margin-top:22px; color:#c6d0d8; font-size:.82rem; }
-footer { background:#101820; color:#fff; padding:52px 0 28px; }
-.footer-grid { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; margin-bottom:38px; }
-.footer-brand .brand { margin-bottom:13px; }
-.footer-brand p { max-width:330px; color:#c6d0d8; font-size:.88rem; }
-.footer-col h4 { color:#fff; font-size:.82rem; letter-spacing:.1em; text-transform:uppercase; margin-bottom:14px; }
-.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:8px; }
-.footer-col a { color:#c6d0d8; font-size:.88rem; }
-.footer-col a:hover { color:#ffb36e; }
-.footer-bottom { border-top:1px solid #ffffff26; padding-top:22px; display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; color:#c6d0d8; font-size:.82rem; }
-.footer-bottom .heart { color:#ffb36e; }
-.reveal { opacity:0; transform:translateY(15px); transition:opacity .45s ease,transform .45s ease; transition-delay:var(--d,0s); }
-.reveal.visible { opacity:1; transform:none; }
+    footer { margin-top: 60px; background: #f0e9e0; border-top: 1px solid var(--line); padding: 38px 0 20px; }
+    .footer-content { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 30px; margin-bottom: 28px; }
+    .footer-brand p { max-width: 330px; color: var(--muted); font-size: .9rem; margin-top: 12px; }
+    footer h3 { font-size: .95rem; margin-bottom: 12px; }
+    footer ul { list-style: none; display: grid; gap: 7px; }
+    footer li a { color: var(--muted); font-size: .9rem; }
+    footer li a:hover { color: var(--orange-dark); }
+    .copyright { border-top: 1px solid var(--line); padding-top: 17px; color: var(--muted); font-size: .82rem; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 
-@media (max-width:980px) {
-  .hero-inner { grid-template-columns:1fr; gap:55px; text-align:center; }
-  .hero-sub { margin-inline:auto; }
-  .hero-cta { justify-content:center; }
-  .hero-visual { margin-inline:auto; }
-  .features-grid { grid-template-columns:repeat(2,1fr); }
-  .steps { grid-template-columns:1fr; max-width:600px; margin-inline:auto; }
-  .categories-grid { grid-template-columns:repeat(2,1fr); }
-}
-@media (max-width:760px) {
-  .nav-links { position:fixed; top:var(--nav-h); left:0; right:0; display:flex; flex-direction:column; align-items:stretch; gap:3px; padding:16px 22px 22px; background:#fff; border-bottom:1px solid var(--line); box-shadow:0 12px 22px #17212b12; transform:translateY(-8px); opacity:0; visibility:hidden; transition:.2s; }
-  .nav-links.open { transform:none; opacity:1; visibility:visible; }
-  .nav-links a:not(.btn) { padding:12px; }
-  .nav-cta { margin:8px 0 0; }
-  .menu-btn { display:inline-flex; }
-  .stats-grid { grid-template-columns:repeat(2,1fr); gap:24px 12px; }
-  .stat:nth-child(3) { border-left:0; }
-  .float-card-1 { left:-12px; top:55px; }
-  .float-card-2 { right:-12px; }
-  .features-grid { grid-template-columns:1fr; }
-  .footer-grid { grid-template-columns:1fr; gap:28px; }
-}
-@media (max-width:420px) {
-  .container { width:min(100% - 32px,1120px); }
-  .phone { width:258px; }
-  .phone-screen { height:495px; }
-  .float-card { font-size:.68rem; padding:8px 9px; }
-  .float-card-1 { left:-5px; }
-  .float-card-2 { right:-5px; }
-  .download-card { padding:42px 18px; }
-}
-@media (prefers-reduced-motion:reduce) {
-  *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; }
-  .reveal { opacity:1; transform:none; }
-}
-
-    </style>
+    @media (max-width: 800px) {
+      .hero-content { grid-template-columns: 1fr; gap: 28px; }
+      .hero-logo { min-height: 220px; }
+      .hero-logo img { width: 170px; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-content { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 650px) {
+      .menu-button { display: block; }
+      .nav { flex-wrap: wrap; padding: 12px 0; }
+      .nav-links {
+        display: none; width: 100%; flex-direction: column; align-items: stretch;
+        gap: 13px; padding: 8px 0 12px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links .button { text-align: center; }
+      .quick-grid { grid-template-columns: repeat(2, 1fr); row-gap: 18px; }
+      .features-grid, .steps { grid-template-columns: 1fr; }
+      section { padding: 52px 0; }
+      .hero { padding: 48px 0; }
+      .footer-content { grid-template-columns: 1fr; }
+      .footer-brand { grid-column: auto; }
+    }
+  </style>
 </head>
-
 <body>
-
-    <!-- ═══════════ NAVBAR ═══════════ -->
-    <nav class="nav" id="nav">
-        <div class="container nav-inner">
-            <a href="#inicio" class="brand">
-                <img src="https://raw.githubusercontent.com/SoyElMaguito/descargarapp/main/icono_meyaj_color_foreground.png" alt="Logo de Meyaj" class="brand-logo">
-                <span class="brand-name">Mey<span>aj</span></span>
-            </a>
-
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#caracteristicas">Características</a></li>
-                <li><a href="#como-funciona">Cómo funciona</a></li>
-                <li><a href="#categorias">Categorías</a></li>
-                <li><a href="app-release.apk" download class="btn btn-primary btn-sm nav-cta">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                            <polyline points="7 10 12 15 17 10" />
-                            <line x1="12" y1="15" x2="12" y2="3" />
-                        </svg>
-                        Descargar APK
-                    </a></li>
-            </ul>
-
-            <button class="menu-btn" id="menu-btn" aria-label="Abrir menú de navegación" aria-expanded="false">
-                <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round">
-                    <line x1="4" y1="7" x2="20" y2="7" />
-                    <line x1="4" y1="12" x2="20" y2="12" />
-                    <line x1="4" y1="17" x2="20" y2="17" />
-                </svg>
-                <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round">
-                    <line x1="18" y1="6" x2="6" y2="18" />
-                    <line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
-            </button>
-        </div>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Navegación principal">
+      <a class="brand" href="#inicio">
+        <img src="https://raw.githubusercontent.com/SoyElMaguito/descargarapp/main/icono_meyaj_color_foreground.png" alt="Logo de Meyaj">
+        <span>Meyaj</span>
+      </a>
+      <button class="menu-button" id="menu-button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#caracteristicas">Características</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#categorias">Categorías</a></li>
+        <li><a class="button" href="app-release.apk" download>Descargar APK</a></li>
+      </ul>
     </nav>
+  </header>
 
-    <!-- ═══════════ HERO ═══════════ -->
-    <header class="hero" id="inicio">
-        <div class="hero-bg">
-            <div class="grid-overlay"></div>
-            <div class="orb orb-1" data-parallax="0.05"></div>
-            <div class="orb orb-2" data-parallax="0.08"></div>
-            <div class="orb orb-3" data-parallax="0.03"></div>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-content">
+        <div>
+          <span class="location-tag">Hecho en Mérida, Yucatán</span>
+          <h1>Conecta, trabaja y <span>crece con Meyaj</span></h1>
+          <p>
+            Meyaj es una aplicación que conecta a personas que necesitan servicios
+            con trabajadores de su comunidad. Encuentra oportunidades, publica trabajos
+            y contacta con otras personas de manera sencilla.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="app-release.apk" download>Descargar aplicación</a>
+            <a class="button button-outline" href="#como-funciona">Conocer más</a>
+          </div>
+          <div class="small-note">Gratis para descargar · Disponible para Android</div>
         </div>
-
-        <div class="container hero-inner">
-            <div class="hero-copy">
-                <div class="badge">
-                    <span class="badge-dot"></span>
-                    Hecho en Mérida, Yucatán 🇲🇽
-                </div>
-                <h1>El trabajo que necesitas, <span class="gradient-text">a un toque de distancia</span></h1>
-                <p class="hero-sub">
-                    Meyaj conecta a personas que necesitan servicios del hogar con trabajadores calificados de su
-                    comunidad. Publica, conecta y trabaja — sin complicaciones.
-                </p>
-                <div class="hero-cta">
-                    <a href="app-release.apk" download class="btn btn-primary">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                            <polyline points="7 10 12 15 17 10" />
-                            <line x1="12" y1="15" x2="12" y2="3" />
-                        </svg>
-                        Descargar APK
-                    </a>
-                </div>
-                <p class="hero-note">✓ Gratis &nbsp;·&nbsp; ✓ Android 5.0+ &nbsp;·&nbsp; ✓ Publica en minutos</p>
-            </div>
-
-            <div class="hero-visual">
-                <div class="phone-wrap">
-                    <div class="phone">
-                        <div class="phone-notch"></div>
-                        <div class="phone-screen">
-                            <div class="app-status">
-                                <span>9:41</span>
-                                <span>📶 🔋</span>
-                            </div>
-                            <div class="app-header">
-                                <img src="https://raw.githubusercontent.com/SoyElMaguito/descargarapp/main/icono_meyaj_color_foreground.png" alt="" class="app-logo">
-                                <div>
-                                    <strong>¡Hola! 👋</strong>
-                                    <small>¿Qué necesitas hoy?</small>
-                                </div>
-                                <div class="app-avatar">M</div>
-                            </div>
-                            <div class="app-search">🔍 Buscar trabajo o servicio…</div>
-                            <div class="app-chips">
-                                <span class="chip chip-active">Todos</span>
-                                <span class="chip">Hogar</span>
-                                <span class="chip">Oficios</span>
-                                <span class="chip">Cerca de ti</span>
-                            </div>
-                            <div class="app-card">
-                                <div class="app-card-icon icon-orange">🧹</div>
-                                <div>
-                                    <strong>Limpieza de casa</strong>
-                                    <small>📍 Mérida Centro</small>
-                                </div>
-                                <span class="app-price">$350</span>
-                            </div>
-                            <div class="app-card">
-                                <div class="app-card-icon icon-green">🌱</div>
-                                <div>
-                                    <strong>Jardinería</strong>
-                                    <small>📍 Fracc. Montejo</small>
-                                </div>
-                                <span class="app-price">$250</span>
-                            </div>
-                            <div class="app-card">
-                                <div class="app-card-icon icon-blue">🔧</div>
-                                <div>
-                                    <strong>Plomería urgente</strong>
-                                    <small>📍 García Ginerés</small>
-                                </div>
-                                <span class="app-price">$400</span>
-                            </div>
-                            <div class="app-tabbar">
-                                <span class="tab-active">🏠</span>
-                                <span>🔍</span>
-                                <span>➕</span>
-                                <span>👤</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="float-card float-card-1">
-                        <span class="fc-icon">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="20 6 9 17 4 12" />
-                            </svg>
-                        </span>
-                        Perfil verificado
-                    </div>
-                    <div class="float-card float-card-2">
-                        <span class="fc-icon">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
-                                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
-                            </svg>
-                        </span>
-                        Nuevo trabajo cerca de ti
-                    </div>
-                </div>
-            </div>
+        <div class="hero-logo">
+          <img src="https://raw.githubusercontent.com/SoyElMaguito/descargarapp/main/icono_meyaj_color_foreground.png" alt="Icono de la aplicación Meyaj">
         </div>
-    </header>
+      </div>
+    </section>
 
-    <!-- ═══════════ STATS ═══════════ -->
-    <div class="stats">
-        <div class="container stats-grid">
-            <div class="stat reveal">
-                <div class="stat-value"><span class="counter" data-target="7">0</span>+</div>
-                <div class="stat-label">Categorías de servicio</div>
-            </div>
-            <div class="stat reveal" style="--d:.1s">
-                <div class="stat-value"><span class="counter" data-target="20">0</span>+</div>
-                <div class="stat-label">Oficios disponibles</div>
-            </div>
-            <div class="stat reveal" style="--d:.2s">
-                <div class="stat-value"><span class="counter" data-target="100">0</span>%</div>
-                <div class="stat-label">Gratuito para todos</div>
-            </div>
-            <div class="stat reveal" style="--d:.3s">
-                <div class="stat-value">&lt;1 min</div>
-                <div class="stat-label">Para publicar un trabajo</div>
-            </div>
-        </div>
+    <div class="quick-info">
+      <div class="container quick-grid">
+        <div><strong>7+</strong><span>Categorías de servicio</span></div>
+        <div><strong>20+</strong><span>Oficios disponibles</span></div>
+        <div><strong>100%</strong><span>Gratuita</span></div>
+        <div><strong>Fácil</strong><span>De utilizar</span></div>
+      </div>
     </div>
 
-    <!-- ═══════════ CARACTERÍSTICAS ═══════════ -->
     <section id="caracteristicas">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Características</span>
-                <h2>Todo lo que necesitas en <span class="gradient-text">una sola app</span></h2>
-                <p>Diseñada pensando en la comunidad: sencilla para quien publica y poderosa para quien trabaja.</p>
-            </div>
-
-            <div class="features-grid">
-                <div class="feature-card reveal">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="11" cy="11" r="8" />
-                            <path d="m21 21-4.35-4.35" />
-                        </svg>
-                    </div>
-                    <h3>Explorar trabajos</h3>
-                    <p>Busca y filtra trabajos por categoría con ubicación en mapa para encontrar oportunidades cerca de
-                        ti.</p>
-                </div>
-
-                <div class="feature-card reveal" style="--d:.08s">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
-                        </svg>
-                    </div>
-                    <h3>Publicar trabajos</h3>
-                    <p>Crea publicaciones completas con fotos, descripción, pago, fechas y ubicación en menos de un
-                        minuto.</p>
-                </div>
-
-                <div class="feature-card reveal" style="--d:.16s">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-                            <circle cx="12" cy="7" r="4" />
-                        </svg>
-                    </div>
-                    <h3>Perfil profesional</h3>
-                    <p>Agrega tu oficio y habilidades para destacar tu perfil ante quienes buscan servicios.</p>
-                </div>
-
-                <div class="feature-card reveal">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                            <circle cx="12" cy="10" r="3" />
-                        </svg>
-                    </div>
-                    <h3>Ubicación con mapa</h3>
-                    <p>Selecciona la ubicación precisa con geolocalización y visualiza los trabajos en un mapa
-                        interactivo.</p>
-                </div>
-
-                <div class="feature-card reveal" style="--d:.08s">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
-                            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
-                        </svg>
-                    </div>
-                    <h3>Notificaciones</h3>
-                    <p>Mantente al tanto de nuevas oportunidades y actualizaciones de tus publicaciones.</p>
-                </div>
-
-                <div class="feature-card reveal" style="--d:.16s">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path
-                                d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
-                            <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
-                            <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
-                        </svg>
-                    </div>
-                    <h3>Gestión de publicaciones</h3>
-                    <p>Administra tus trabajos publicados desde tu perfil: edita, revisa y da seguimiento.</p>
-                </div>
-            </div>
+      <div class="container">
+        <div class="section-title">
+          <span class="overline">Características</span>
+          <h2>¿Qué puedes hacer en Meyaj?</h2>
+          <p>La aplicación reúne herramientas para buscar trabajos y ofrecer servicios desde un mismo lugar.</p>
         </div>
+        <div class="features-grid">
+          <article class="simple-card"><div class="card-icon">⌕</div><h3>Explorar trabajos</h3><p>Consulta publicaciones y utiliza categorías para encontrar trabajos que se adapten a tus habilidades.</p></article>
+          <article class="simple-card"><div class="card-icon">＋</div><h3>Publicar trabajos</h3><p>Agrega una descripción, fotografías, pago y ubicación para dar a conocer el servicio que necesitas.</p></article>
+          <article class="simple-card"><div class="card-icon">♙</div><h3>Perfil de usuario</h3><p>Registra tus datos, oficio y habilidades para que otras personas conozcan lo que puedes realizar.</p></article>
+          <article class="simple-card"><div class="card-icon">⌖</div><h3>Ubicación</h3><p>Selecciona la ubicación del trabajo y consulta dónde se necesita realizar el servicio.</p></article>
+          <article class="simple-card"><div class="card-icon">♧</div><h3>Notificaciones</h3><p>Recibe avisos relacionados con solicitudes y actualizaciones de tus trabajos.</p></article>
+          <article class="simple-card"><div class="card-icon">▤</div><h3>Administrar publicaciones</h3><p>Revisa tus publicaciones y consulta el avance de los trabajos desde la aplicación.</p></article>
+        </div>
+      </div>
     </section>
 
-    <!-- ═══════════ CÓMO FUNCIONA ═══════════ -->
     <section id="como-funciona">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Cómo funciona</span>
-                <h2>De la necesidad al trabajo, <span class="gradient-text">en 3 pasos</span></h2>
-                <p>Sin intermediarios complicados. Tú publicas, la comunidad conecta.</p>
-            </div>
-
-            <div class="steps">
-                <div class="step-card reveal">
-                    <div class="step-num">01</div>
-                    <h3>📝 Publica tu trabajo</h3>
-                    <p>Describe lo que necesitas, agrega fotos, define el pago, las fechas y la ubicación exacta en el
-                        mapa.</p>
-                </div>
-                <div class="step-card reveal" style="--d:.12s">
-                    <div class="step-num">02</div>
-                    <h3>🔗 Conecta con trabajadores</h3>
-                    <p>Explora perfiles de oficios calificados cerca de ti y encuentra a la persona ideal para el
-                        trabajo.</p>
-                </div>
-                <div class="step-card reveal" style="--d:.24s">
-                    <div class="step-num">03</div>
-                    <h3>💼 Trabaja y crece</h3>
-                    <p>Construye tu reputación con un perfil profesional, recibe notificaciones y gestiona todo desde
-                        la app.</p>
-                </div>
-            </div>
+      <div class="container">
+        <div class="section-title">
+          <span class="overline">Cómo funciona</span>
+          <h2>Usar Meyaj es sencillo</h2>
+          <p>Solo necesitas seguir estos pasos para comenzar a utilizar la aplicación.</p>
         </div>
+        <div class="steps">
+          <article class="simple-card"><div class="step-number">01</div><h3>Regístrate</h3><p>Crea tu cuenta y completa la información básica de tu perfil.</p></article>
+          <article class="simple-card"><div class="step-number">02</div><h3>Busca o publica</h3><p>Explora los trabajos disponibles o publica un servicio que necesites.</p></article>
+          <article class="simple-card"><div class="step-number">03</div><h3>Conecta</h3><p>Envía o recibe solicitudes y ponte en contacto para realizar el trabajo.</p></article>
+        </div>
+      </div>
     </section>
 
-    <!-- ═══════════ CATEGORÍAS ═══════════ -->
-    <section id="categorias">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Categorías</span>
-                <h2>Servicios para <span class="gradient-text">cada necesidad</span></h2>
-                <p>Del mantenimiento del hogar a los mandados del día — Meyaj cubre lo que tu comunidad necesita.</p>
-            </div>
-
-            <div class="categories-grid">
-                <div class="category-card reveal">
-                    <div class="category-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path
-                                d="m12 3-1.9 5.8a2 2 0 0 1-1.287 1.288L3 12l5.8 1.9a2 2 0 0 1 1.288 1.287L12 21l1.9-5.8a2 2 0 0 1 1.287-1.288L21 12l-5.8-1.9a2 2 0 0 1-1.288-1.287Z" />
-                        </svg>
-                    </div>
-                    <strong>Limpieza</strong>
-                    <span>Casas, oficinas y más</span>
-                </div>
-
-                <div class="category-card reveal" style="--d:.05s">
-                    <div class="category-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
-                        </svg>
-                    </div>
-                    <strong>Jardinería</strong>
-                    <span>Patios y áreas verdes</span>
-                </div>
-
-                <div class="category-card reveal" style="--d:.1s">
-                    <div class="category-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path
-                                d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-                        </svg>
-                    </div>
-                    <strong>Plomería</strong>
-                    <span>Fugas, tuberías, baños</span>
-                </div>
-
-                <div class="category-card reveal" style="--d:.15s">
-                    <div class="category-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-                        </svg>
-                    </div>
-                    <strong>Electricidad</strong>
-                    <span>Instalaciones y reparación</span>
-                </div>
-
-                <div class="category-card reveal">
-                    <div class="category-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
-                            <path d="M15 18H9" />
-                            <path
-                                d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
-                            <circle cx="17" cy="18" r="2" />
-                            <circle cx="7" cy="18" r="2" />
-                        </svg>
-                    </div>
-                    <strong>Mudanzas</strong>
-                    <span>Traslados y carga</span>
-                </div>
-
-                <div class="category-card reveal" style="--d:.05s">
-                    <div class="category-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
-                            <path d="M3 6h18" />
-                            <path d="M16 10a4 4 0 0 1-8 0" />
-                        </svg>
-                    </div>
-                    <strong>Mandados</strong>
-                    <span>Compras y diligencias</span>
-                </div>
-
-                <div class="category-card reveal" style="--d:.1s">
-                    <div class="category-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-                        </svg>
-                    </div>
-                    <strong>Clases</strong>
-                    <span>Tutorías y aprendizaje</span>
-                </div>
-
-                <div class="category-card reveal" style="--d:.15s">
-                    <div class="category-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="3" />
-                            <path
-                                d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
-                            <circle cx="12" cy="12" r="2" />
-                        </svg>
-                    </div>
-                    <strong>Reparaciones</strong>
-                    <span>Y muchos más oficios</span>
-                </div>
-            </div>
+    <section class="categories" id="categorias">
+      <div class="container">
+        <div class="section-title">
+          <span class="overline">Categorías</span>
+          <h2>Algunos servicios que puedes encontrar</h2>
+          <p>Meyaj permite publicar y buscar distintos tipos de trabajos y servicios.</p>
         </div>
+        <div class="categories-grid">
+          <div class="category"><div class="card-icon">✦</div><strong>Limpieza</strong><small>Casas y oficinas</small></div>
+          <div class="category"><div class="card-icon">❋</div><strong>Jardinería</strong><small>Patios y jardines</small></div>
+          <div class="category"><div class="card-icon">🔧</div><strong>Plomería</strong><small>Tuberías y fugas</small></div>
+          <div class="category"><div class="card-icon">ϟ</div><strong>Electricidad</strong><small>Instalaciones</small></div>
+          <div class="category"><div class="card-icon">▰</div><strong>Mudanzas</strong><small>Traslados y carga</small></div>
+          <div class="category"><div class="card-icon">▣</div><strong>Mandados</strong><small>Compras y entregas</small></div>
+          <div class="category"><div class="card-icon">▤</div><strong>Clases</strong><small>Tutorías</small></div>
+          <div class="category"><div class="card-icon">⚙</div><strong>Reparaciones</strong><small>Varios oficios</small></div>
+        </div>
+      </div>
     </section>
 
-    <!-- ═══════════ DESCARGA ═══════════ -->
-    <section id="descargar" class="download-section">
-        <div class="container">
-            <div class="download-card reveal">
-                <span class="eyebrow">Descargar</span>
-                <h2>Únete a la comunidad <span class="gradient-text">Meyaj</span></h2>
-                <p>Escanea el código QR con tu celular Android o descarga el APK directamente.</p>
-
-                <div class="qr-container">
-                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=https%3A%2F%2Fsoyelmaguito.github.io%2Fdescargarapp%2Fapp-release.apk"
-                        alt="Código QR para descargar Meyaj" class="qr-code" width="200" height="200">
-                    <p class="qr-hint">📱 <strong>Escanea con tu celular Android</strong></p>
-                </div>
-
-                <div class="download-actions">
-                    <a href="app-release.apk" download class="btn btn-primary">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                            <polyline points="7 10 12 15 17 10" />
-                            <line x1="12" y1="15" x2="12" y2="3" />
-                        </svg>
-                        Descargar APK directamente
-                    </a>
-                </div>
-
-                <p class="download-note">* Requiere Android 5.0 o superior · La app es completamente gratuita</p>
-            </div>
+    <section class="download-area" id="descargar">
+      <div class="container">
+        <div class="download-box">
+          <h2>Descarga Meyaj</h2>
+          <p>Instala la aplicación en tu dispositivo Android y comienza a buscar o publicar trabajos.</p>
+          <img class="qr-image" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fsoyelmaguito.github.io%2Fdescargarapp%2Fapp-release.apk" alt="Código QR para descargar Meyaj">
+          <p>Escanea el código QR con tu celular o descarga el archivo directamente.</p>
+          <a class="button" href="app-release.apk" download>Descargar APK</a>
+          <div class="small-note">Requiere Android 5.0 o superior.</div>
         </div>
+      </div>
     </section>
+  </main>
 
-    <!-- ═══════════ FOOTER ═══════════ -->
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="#inicio" class="brand">
-                        <img src="https://raw.githubusercontent.com/SoyElMaguito/descargarapp/main/icono_meyaj_color_foreground.png" alt="Logo de Meyaj" class="brand-logo">
-                        <span class="brand-name">Mey<span>aj</span></span>
-                    </a>
-                    <p>La plataforma que conecta a las personas que necesitan servicios del hogar con los trabajadores
-                        calificados de Mérida, Yucatán.</p>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Explorar</h4>
-                    <ul>
-                        <li><a href="#caracteristicas">Características</a></li>
-                        <li><a href="#como-funciona">Cómo funciona</a></li>
-                        <li><a href="#categorias">Categorías</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Recursos</h4>
-                    <ul>
-                        <li><a href="#descargar">Descargar APK</a></li>
-                        <li><a href="#descargar">Únete a la comunidad</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <span>© <span id="year">2026</span> Meyaj. Todos los derechos reservados.</span>
-                <span>Hecho con <span class="heart">❤</span> para conectar la comunidad de Mérida, Yucatán</span>
-            </div>
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a class="brand" href="#inicio">
+            <img src="https://raw.githubusercontent.com/SoyElMaguito/descargarapp/main/icono_meyaj_color_foreground.png" alt="Logo de Meyaj">
+            <span>Meyaj</span>
+          </a>
+          <p>Una aplicación creada para conectar a personas que buscan servicios con quienes ofrecen su trabajo en Mérida, Yucatán.</p>
         </div>
-    </footer>
+        <div><h3>Secciones</h3><ul><li><a href="#caracteristicas">Características</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#categorias">Categorías</a></li></ul></div>
+        <div><h3>Descarga</h3><ul><li><a href="#descargar">Descargar aplicación</a></li><li><a href="app-release.apk" download>Archivo APK</a></li></ul></div>
+      </div>
+      <div class="copyright">
+        <span>© <span id="year"></span> Meyaj. Todos los derechos reservados.</span>
+        <span>Proyecto desarrollado en Mérida, Yucatán.</span>
+      </div>
+    </div>
+  </footer>
 
-    <script>
-        (function () {
-            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-            /* ── Año dinámico ─────────────────────────────── */
-            document.getElementById('year').textContent = new Date().getFullYear();
-
-            /* ── Navbar: estado al hacer scroll ───────────── */
-            const nav = document.getElementById('nav');
-            const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 12);
-            onScroll();
-            window.addEventListener('scroll', onScroll, { passive: true });
-
-            /* ── Menú móvil ───────────────────────────────── */
-            const menuBtn = document.getElementById('menu-btn');
-            const navLinks = document.getElementById('nav-links');
-
-            const closeMenu = () => {
-                navLinks.classList.remove('open');
-                menuBtn.classList.remove('open');
-                menuBtn.setAttribute('aria-expanded', 'false');
-            };
-
-            menuBtn.addEventListener('click', () => {
-                const isOpen = navLinks.classList.toggle('open');
-                menuBtn.classList.toggle('open', isOpen);
-                menuBtn.setAttribute('aria-expanded', String(isOpen));
-            });
-
-            navLinks.querySelectorAll('a').forEach((link) =>
-                link.addEventListener('click', closeMenu)
-            );
-
-            /* ── Scroll reveal ────────────────────────────── */
-            const revealEls = document.querySelectorAll('.reveal');
-            if (prefersReduced || !('IntersectionObserver' in window)) {
-                revealEls.forEach((el) => el.classList.add('visible'));
-            } else {
-                const revealObserver = new IntersectionObserver(
-                    (entries) => {
-                        entries.forEach((entry) => {
-                            if (entry.isIntersecting) {
-                                entry.target.classList.add('visible');
-                                revealObserver.unobserve(entry.target);
-                            }
-                        });
-                    },
-                    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-                );
-                revealEls.forEach((el) => revealObserver.observe(el));
-            }
-
-            /* ── Contadores animados ──────────────────────── */
-            const counters = document.querySelectorAll('.counter');
-            if (prefersReduced) {
-                counters.forEach((c) => (c.textContent = c.dataset.target));
-            } else {
-                const animateCounter = (el) => {
-                    const target = parseInt(el.dataset.target, 10);
-                    const duration = 1600;
-                    const start = performance.now();
-                    const tick = (now) => {
-                        const progress = Math.min((now - start) / duration, 1);
-                        const eased = 1 - Math.pow(1 - progress, 3);
-                        el.textContent = Math.round(target * eased);
-                        if (progress < 1) requestAnimationFrame(tick);
-                    };
-                    requestAnimationFrame(tick);
-                };
-
-                const counterObserver = new IntersectionObserver(
-                    (entries) => {
-                        entries.forEach((entry) => {
-                            if (entry.isIntersecting) {
-                                animateCounter(entry.target);
-                                counterObserver.unobserve(entry.target);
-                            }
-                        });
-                    },
-                    { threshold: 0.6 }
-                );
-                counters.forEach((c) => counterObserver.observe(c));
-            }
-
-            /* ── Parallax sutil en el hero (solo punteros finos) ── */
-            if (!prefersReduced && window.matchMedia('(pointer: fine)').matches) {
-                const orbs = document.querySelectorAll('[data-parallax]');
-                const hero = document.querySelector('.hero');
-                let raf = null;
-
-                hero.addEventListener('mousemove', (e) => {
-                    if (raf) return;
-                    raf = requestAnimationFrame(() => {
-                        const rect = hero.getBoundingClientRect();
-                        const x = (e.clientX - rect.left) / rect.width - 0.5;
-                        const y = (e.clientY - rect.top) / rect.height - 0.5;
-                        orbs.forEach((orb) => {
-                            const depth = parseFloat(orb.dataset.parallax);
-                            orb.style.translate = `${x * depth * -400}px ${y * depth * -400}px`;
-                        });
-                        raf = null;
-                    });
-                });
-
-                hero.addEventListener('mouseleave', () => {
-                    orbs.forEach((orb) => (orb.style.translate = '0px 0px'));
-                });
-            }
-
-            /* ── Efecto de luz que sigue el cursor en tarjetas ── */
-            if (!prefersReduced && window.matchMedia('(pointer: fine)').matches) {
-                document.querySelectorAll('.feature-card').forEach((card) => {
-                    card.addEventListener('mousemove', (e) => {
-                        const rect = card.getBoundingClientRect();
-                        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-                        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-                    });
-                });
-            }
-        })();
-    </script>
+  <script>
+    const menuButton = document.getElementById('menu-button');
+    const navLinks = document.getElementById('nav-links');
+    menuButton.addEventListener('click', () => {
+      const opened = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(opened));
+      menuButton.textContent = opened ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.textContent = '☰';
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
-
 </html>

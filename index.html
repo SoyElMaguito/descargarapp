@@ -1,339 +1,976 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meyaj | Conecta, trabaja y crece</title>
-  <meta name="description" content="Meyaj conecta a personas que necesitan servicios con trabajadores de su comunidad en Mérida, Yucatán.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --orange: #e87919;
-      --orange-dark: #a94c08;
-      --ink: #202833;
-      --muted: #596575;
-      --paper: #fffdf9;
-      --soft: #f4eee6;
-      --line: #e5ddd3;
-      --green: #28664e;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
-    body {
-      font-family: Inter, Arial, sans-serif;
-      color: var(--ink);
-      background: var(--paper);
-      line-height: 1.6;
-    }
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
-    .container { width: min(1060px, calc(100% - 40px)); margin: auto; }
-    .site-header {
-      background: #fff;
-      border-bottom: 1px solid var(--line);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    .nav {
-      min-height: 72px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 22px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; font-weight: 700; }
-    .brand img { width: 42px; height: 42px; object-fit: contain; }
-    .brand span { color: var(--orange-dark); }
-    .nav-links { display: flex; align-items: center; gap: 22px; list-style: none; }
-    .nav-links a { color: var(--muted); font-size: .92rem; font-weight: 600; }
-    .nav-links a:hover { color: var(--orange-dark); }
-    .button {
-      display: inline-block;
-      background: var(--orange);
-      color: #fff;
-      border: 1px solid var(--orange);
-      border-radius: 7px;
-      padding: 11px 18px;
-      font-weight: 700;
-      font-size: .92rem;
-      transition: background .2s;
-    }
-    .button:hover { background: var(--orange-dark); border-color: var(--orange-dark); }
-    .button-outline { background: transparent; color: var(--orange-dark); }
-    .button-outline:hover { color: #fff; }
-    .menu-button { display: none; border: 1px solid var(--line); background: white; border-radius: 6px; padding: 8px 11px; font-size: 1.1rem; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meyaj | Conecta, trabaja y crece</title>
 
-    .hero { padding: 68px 0 64px; background: var(--soft); }
-    .hero-content { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 45px; }
-    .location-tag {
-      display: inline-block;
-      background: #fff;
-      color: var(--green);
-      border: 1px solid #d8e5dc;
-      border-radius: 5px;
-      padding: 5px 10px;
-      font-size: .82rem;
-      font-weight: 600;
-      margin-bottom: 17px;
-    }
-    h1, h2, h3 { line-height: 1.2; }
-    h1 { font-size: clamp(2.2rem, 4.5vw, 3.55rem); margin-bottom: 18px; max-width: 650px; }
-    h1 span { color: var(--orange-dark); }
-    .hero p { max-width: 590px; color: var(--muted); font-size: 1.05rem; margin-bottom: 24px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
-    .small-note { color: var(--muted); font-size: .85rem; }
-    .hero-logo {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 32px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 300px;
-    }
-    .hero-logo img { width: min(230px, 75%); height: auto; object-fit: contain; }
+    <style>
+        :root {
+            --naranja: #f59e0b;
+            --naranja-oscuro: #d97706;
+            --fondo: #121212;
+            --fondo-secundario: #1c1c1c;
+            --tarjeta: #242424;
+            --texto: #f5f5f5;
+            --gris: #b0b0b0;
+            --borde: #363636;
+        }
 
-    .quick-info { background: var(--ink); color: white; padding: 22px 0; }
-    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; text-align: center; }
-    .quick-grid strong { display: block; color: #ffbd7d; font-size: 1.65rem; }
-    .quick-grid span { font-size: .86rem; color: #f0f0f0; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    section { padding: 68px 0; }
-    .section-title { text-align: center; max-width: 680px; margin: 0 auto 35px; }
-    .section-title .overline { color: var(--orange-dark); text-transform: uppercase; letter-spacing: .09em; font-size: .78rem; font-weight: 700; }
-    .section-title h2 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 8px 0 12px; }
-    .section-title p { color: var(--muted); }
-    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
-    .simple-card {
-      background: white;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 22px;
-    }
-    .simple-card h3 { font-size: 1.08rem; margin: 10px 0 7px; }
-    .simple-card p { color: var(--muted); font-size: .91rem; }
-    .card-icon {
-      width: 39px; height: 39px; border-radius: 8px;
-      display: grid; place-items: center;
-      background: #fff0df; color: var(--orange-dark);
-      font-size: 1.2rem;
-    }
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .step-number { color: var(--orange-dark); font-size: 1.8rem; font-weight: 700; }
-    .steps .simple-card { border-top: 3px solid var(--orange); }
-    .categories { background: var(--soft); }
-    .categories-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .category {
-      text-align: center; padding: 19px 12px;
-      background: #fff; border: 1px solid var(--line); border-radius: 8px;
-    }
-    .category .card-icon { margin: 0 auto 9px; }
-    .category strong { display: block; font-size: .95rem; }
-    .category small { display: block; color: var(--muted); margin-top: 3px; font-size: .78rem; }
+        html {
+            scroll-behavior: smooth;
+        }
 
-    .download-area { padding-top: 65px; }
-    .download-box {
-      background: var(--ink); color: white; border-radius: 12px;
-      padding: 42px 25px; text-align: center;
-    }
-    .download-box h2 { font-size: clamp(1.7rem, 3vw, 2.25rem); margin-bottom: 10px; }
-    .download-box p { color: #e5e8eb; margin: 0 auto 20px; max-width: 600px; }
-    .qr-image { width: 160px; height: 160px; background: white; padding: 8px; border-radius: 7px; margin: 0 auto 13px; }
-    .download-box .button { margin-top: 7px; }
-    .download-box .small-note { color: #e5e8eb; margin-top: 15px; }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--fondo);
+            color: var(--texto);
+            line-height: 1.6;
+        }
 
-    footer { margin-top: 60px; background: #f0e9e0; border-top: 1px solid var(--line); padding: 38px 0 20px; }
-    .footer-content { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 30px; margin-bottom: 28px; }
-    .footer-brand p { max-width: 330px; color: var(--muted); font-size: .9rem; margin-top: 12px; }
-    footer h3 { font-size: .95rem; margin-bottom: 12px; }
-    footer ul { list-style: none; display: grid; gap: 7px; }
-    footer li a { color: var(--muted); font-size: .9rem; }
-    footer li a:hover { color: var(--orange-dark); }
-    .copyright { border-top: 1px solid var(--line); padding-top: 17px; color: var(--muted); font-size: .82rem; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
 
-    @media (max-width: 800px) {
-      .hero-content { grid-template-columns: 1fr; gap: 28px; }
-      .hero-logo { min-height: 220px; }
-      .hero-logo img { width: 170px; }
-      .features-grid { grid-template-columns: repeat(2, 1fr); }
-      .categories-grid { grid-template-columns: repeat(2, 1fr); }
-      .footer-content { grid-template-columns: 1fr 1fr; }
-      .footer-brand { grid-column: 1 / -1; }
-    }
-    @media (max-width: 650px) {
-      .menu-button { display: block; }
-      .nav { flex-wrap: wrap; padding: 12px 0; }
-      .nav-links {
-        display: none; width: 100%; flex-direction: column; align-items: stretch;
-        gap: 13px; padding: 8px 0 12px;
-      }
-      .nav-links.open { display: flex; }
-      .nav-links .button { text-align: center; }
-      .quick-grid { grid-template-columns: repeat(2, 1fr); row-gap: 18px; }
-      .features-grid, .steps { grid-template-columns: 1fr; }
-      section { padding: 52px 0; }
-      .hero { padding: 48px 0; }
-      .footer-content { grid-template-columns: 1fr; }
-      .footer-brand { grid-column: auto; }
-    }
-  </style>
+        .contenedor {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* Navegación */
+
+        nav {
+            background: #181818;
+            border-bottom: 1px solid var(--borde);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-contenido {
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo img {
+            width: 43px;
+            height: 43px;
+            object-fit: contain;
+        }
+
+        .logo span {
+            color: var(--naranja);
+        }
+
+        .enlaces {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .enlaces a {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .enlaces a:hover {
+            color: var(--naranja);
+        }
+
+        .boton {
+            display: inline-block;
+            background: var(--naranja);
+            color: #171717;
+            padding: 12px 22px;
+            border-radius: 7px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .boton:hover {
+            background: var(--naranja-oscuro);
+            color: white;
+        }
+
+        .menu {
+            display: none;
+            background: none;
+            color: white;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* Inicio */
+
+        .inicio {
+            padding: 75px 0;
+            background: var(--fondo-secundario);
+        }
+
+        .inicio-contenido {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .inicio h1 {
+            font-size: 45px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .inicio h1 span {
+            color: var(--naranja);
+        }
+
+        .inicio p {
+            color: var(--gris);
+            font-size: 17px;
+            margin-bottom: 25px;
+        }
+
+        .nota {
+            font-size: 13px !important;
+            margin-top: 15px;
+        }
+
+        /* Teléfono */
+
+        .telefono-contenedor {
+            display: flex;
+            justify-content: center;
+        }
+
+        .telefono {
+            width: 285px;
+            background: #080808;
+            padding: 10px;
+            border-radius: 35px;
+            border: 3px solid #444;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+        }
+
+        .pantalla {
+            background: #fdfdfd;
+            color: #202020;
+            min-height: 530px;
+            border-radius: 26px;
+            padding: 22px 15px 15px;
+            overflow: hidden;
+        }
+
+        .barra-superior {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .app-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .app-logo img {
+            width: 35px;
+            height: 35px;
+            object-fit: contain;
+        }
+
+        .app-logo strong {
+            font-size: 19px;
+        }
+
+        .app-logo span {
+            color: var(--naranja-oscuro);
+        }
+
+        .pantalla h3 {
+            font-size: 17px;
+            margin-bottom: 4px;
+        }
+
+        .pantalla .subtitulo {
+            font-size: 11px;
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        .buscador {
+            background: #f0f0f0;
+            padding: 11px;
+            border-radius: 8px;
+            color: #777;
+            font-size: 11px;
+            margin-bottom: 20px;
+        }
+
+        .trabajos-titulo {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .trabajo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #eee;
+            border-radius: 9px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        .trabajo-icono {
+            width: 38px;
+            height: 38px;
+            background: #fff0df;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .trabajo-info strong {
+            display: block;
+            font-size: 11px;
+        }
+
+        .trabajo-info small {
+            font-size: 9px;
+            color: #777;
+        }
+
+        .navegacion-app {
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid #eee;
+            margin-top: 22px;
+            padding-top: 12px;
+        }
+
+        .navegacion-app div {
+            text-align: center;
+            font-size: 9px;
+            color: #777;
+        }
+
+        .navegacion-app span {
+            display: block;
+            font-size: 17px;
+        }
+
+        .navegacion-app .activo {
+            color: var(--naranja-oscuro);
+        }
+
+        /* Estadísticas */
+
+        .estadisticas {
+            padding: 35px 0;
+            border-bottom: 1px solid var(--borde);
+            background: var(--fondo);
+        }
+
+        .estadisticas-contenido {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            text-align: center;
+        }
+
+        .estadistica strong {
+            display: block;
+            font-size: 25px;
+            color: var(--naranja);
+        }
+
+        .estadistica span {
+            color: var(--gris);
+            font-size: 14px;
+        }
+
+        /* Secciones */
+
+        section {
+            padding: 70px 0;
+        }
+
+        .titulo-seccion {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .titulo-seccion h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .titulo-seccion p {
+            color: var(--gris);
+        }
+
+        /* Características */
+
+        .caracteristicas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .tarjeta {
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            padding: 25px;
+            background: var(--tarjeta);
+        }
+
+        .tarjeta-icono {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .tarjeta h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .tarjeta p {
+            color: var(--gris);
+            font-size: 14px;
+        }
+
+        /* Cómo funciona */
+
+        .como-funciona {
+            background: var(--fondo-secundario);
+        }
+
+        .pasos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .paso {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .numero {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            background: var(--naranja);
+            color: #171717;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .paso h3 {
+            margin-bottom: 10px;
+        }
+
+        .paso p {
+            color: var(--gris);
+            font-size: 14px;
+        }
+
+        /* Categorías */
+
+        .categorias {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .categoria {
+            text-align: center;
+            border: 1px solid var(--borde);
+            border-radius: 9px;
+            padding: 22px 10px;
+            background: var(--tarjeta);
+        }
+
+        .categoria span {
+            display: block;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .categoria strong {
+            font-size: 14px;
+        }
+
+        /* Descarga */
+
+        .descarga {
+            background: var(--fondo-secundario);
+        }
+
+        .descarga-contenido {
+            max-width: 700px;
+            margin: auto;
+            text-align: center;
+            background: var(--tarjeta);
+            padding: 45px 25px;
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+        }
+
+        .descarga-contenido h2 {
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .descarga-contenido p {
+            color: var(--gris);
+            margin-bottom: 20px;
+        }
+
+        .qr {
+            width: 180px;
+            height: 180px;
+            margin: 20px auto;
+            background: white;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        .qr img {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Pie de página */
+
+        footer {
+            background: #0b0b0b;
+            color: white;
+            padding: 40px 0 20px;
+            border-top: 1px solid var(--borde);
+        }
+
+        .footer-contenido {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .footer-descripcion {
+            max-width: 350px;
+        }
+
+        .footer-descripcion p {
+            color: var(--gris);
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        .footer-enlaces h3 {
+            margin-bottom: 12px;
+        }
+
+        .footer-enlaces a {
+            display: block;
+            color: var(--gris);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .footer-enlaces a:hover {
+            color: var(--naranja);
+        }
+
+        .copyright {
+            border-top: 1px solid var(--borde);
+            padding-top: 20px;
+            text-align: center;
+            color: var(--gris);
+            font-size: 13px;
+        }
+
+        /* Adaptación a celulares */
+
+        @media (max-width: 800px) {
+            .inicio-contenido {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .inicio h1 {
+                font-size: 36px;
+            }
+
+            .caracteristicas {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .pasos {
+                grid-template-columns: 1fr;
+            }
+
+            .categorias {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .menu {
+                display: block;
+            }
+
+            .enlaces {
+                display: none;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: #181818;
+                padding: 20px;
+                flex-direction: column;
+                align-items: stretch;
+                border-bottom: 1px solid var(--borde);
+            }
+
+            .enlaces.mostrar {
+                display: flex;
+            }
+
+            .enlaces a {
+                padding: 8px;
+            }
+
+            .estadisticas-contenido {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .caracteristicas {
+                grid-template-columns: 1fr;
+            }
+
+            .inicio h1 {
+                font-size: 31px;
+            }
+
+            .titulo-seccion h2 {
+                font-size: 25px;
+            }
+
+            .footer-contenido {
+                flex-direction: column;
+            }
+        }
+    </style>
 </head>
+
 <body>
-  <header class="site-header">
-    <nav class="container nav" aria-label="Navegación principal">
-      <a class="brand" href="#inicio">
-        <img src="https://raw.githubusercontent.com/SoyElMaguito/descargarapp/main/icono_meyaj_color_foreground.png" alt="Logo de Meyaj">
-        <span>Meyaj</span>
-      </a>
-      <button class="menu-button" id="menu-button" aria-label="Abrir menú" aria-expanded="false">☰</button>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#caracteristicas">Características</a></li>
-        <li><a href="#como-funciona">Cómo funciona</a></li>
-        <li><a href="#categorias">Categorías</a></li>
-        <li><a class="button" href="app-release.apk" download>Descargar APK</a></li>
-      </ul>
+
+    <!-- Navegación -->
+    <nav>
+        <div class="contenedor nav-contenido">
+
+            <a href="#inicio" class="logo">
+                <img src="https://raw.githubusercontent.com/SoyElMaguito/descargarapp/main/icono_meyaj_color_foreground.png" alt="Logo Meyaj">
+                Mey<span>aj</span>
+            </a>
+
+            <button class="menu" id="menu" aria-label="Abrir menú">☰</button>
+
+            <div class="enlaces" id="enlaces">
+                <a href="#caracteristicas">Características</a>
+                <a href="#como-funciona">Cómo funciona</a>
+                <a href="#categorias">Categorías</a>
+                <a href="#descargar" class="boton">Descargar app</a>
+            </div>
+
+        </div>
     </nav>
-  </header>
 
-  <main>
-    <section class="hero" id="inicio">
-      <div class="container hero-content">
-        <div>
-          <span class="location-tag">Hecho en Mérida, Yucatán</span>
-          <h1>Conecta, trabaja y <span>crece con Meyaj</span></h1>
-          <p>
-            Meyaj es una aplicación que conecta a personas que necesitan servicios
-            con trabajadores de su comunidad. Encuentra oportunidades, publica trabajos
-            y contacta con otras personas de manera sencilla.
-          </p>
-          <div class="hero-actions">
-            <a class="button" href="app-release.apk" download>Descargar aplicación</a>
-            <a class="button button-outline" href="#como-funciona">Conocer más</a>
-          </div>
-          <div class="small-note">Gratis para descargar · Disponible para Android</div>
-        </div>
-        <div class="hero-logo">
-          <img src="https://raw.githubusercontent.com/SoyElMaguito/descargarapp/main/icono_meyaj_color_foreground.png" alt="Icono de la aplicación Meyaj">
-        </div>
-      </div>
-    </section>
+    <!-- Inicio -->
+    <header class="inicio" id="inicio">
+        <div class="contenedor inicio-contenido">
 
-    <div class="quick-info">
-      <div class="container quick-grid">
-        <div><strong>7+</strong><span>Categorías de servicio</span></div>
-        <div><strong>20+</strong><span>Oficios disponibles</span></div>
-        <div><strong>100%</strong><span>Gratuita</span></div>
-        <div><strong>Fácil</strong><span>De utilizar</span></div>
-      </div>
+            <div>
+                <h1>Conecta, trabaja y crece con <span>Meyaj</span></h1>
+
+                <p>
+                    Una aplicación que conecta a personas que necesitan
+                    servicios con trabajadores que ofrecen sus habilidades.
+                    Encuentra oportunidades de trabajo o publica tus servicios
+                    de manera sencilla.
+                </p>
+
+                <a href="#descargar" class="boton">Descargar aplicación</a>
+
+                <p class="nota">
+                    Disponible para dispositivos Android.
+                </p>
+            </div>
+
+            <!-- Representación del celular -->
+            <div class="telefono-contenedor">
+                <div class="telefono">
+                    <div class="pantalla">
+
+                        <div class="barra-superior">
+                            <span>9:41</span>
+                            <span>● ● ● ▰</span>
+                        </div>
+
+                        <div class="app-logo">
+                            <img src="https://raw.githubusercontent.com/SoyElMaguito/descargarapp/main/icono_meyaj_color_foreground.png" alt="Meyaj">
+                            <strong>Mey<span>aj</span></strong>
+                        </div>
+
+                        <h3>¡Hola! 👋</h3>
+                        <p class="subtitulo">¿Qué necesitas hoy?</p>
+
+                        <div class="buscador">
+                            🔍 Buscar trabajos...
+                        </div>
+
+                        <div class="trabajos-titulo">
+                            Trabajos disponibles
+                        </div>
+
+                        <div class="trabajo">
+                            <div class="trabajo-icono">🧹</div>
+                            <div class="trabajo-info">
+                                <strong>Limpieza de casa</strong>
+                                <small>Servicio del hogar</small>
+                            </div>
+                        </div>
+
+                        <div class="trabajo">
+                            <div class="trabajo-icono">🌱</div>
+                            <div class="trabajo-info">
+                                <strong>Jardinería</strong>
+                                <small>Mantenimiento de jardín</small>
+                            </div>
+                        </div>
+
+                        <div class="trabajo">
+                            <div class="trabajo-icono">🔧</div>
+                            <div class="trabajo-info">
+                                <strong>Reparaciones</strong>
+                                <small>Servicios generales</small>
+                            </div>
+                        </div>
+
+                        <div class="navegacion-app">
+                            <div class="activo">
+                                <span>⌂</span>
+                                Inicio
+                            </div>
+                            <div>
+                                <span>⌕</span>
+                                Explorar
+                            </div>
+                            <div>
+                                <span>＋</span>
+                                Publicar
+                            </div>
+                            <div>
+                                <span>♙</span>
+                                Perfil
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Estadísticas -->
+    <div class="estadisticas">
+        <div class="contenedor estadisticas-contenido">
+
+            <div class="estadistica">
+                <strong>Fácil</strong>
+                <span>De utilizar</span>
+            </div>
+
+            <div class="estadistica">
+                <strong>Local</strong>
+                <span>Conecta con tu comunidad</span>
+            </div>
+
+            <div class="estadistica">
+                <strong>Gratis</strong>
+                <span>Descarga la aplicación</span>
+            </div>
+
+        </div>
     </div>
 
+    <!-- Características -->
     <section id="caracteristicas">
-      <div class="container">
-        <div class="section-title">
-          <span class="overline">Características</span>
-          <h2>¿Qué puedes hacer en Meyaj?</h2>
-          <p>La aplicación reúne herramientas para buscar trabajos y ofrecer servicios desde un mismo lugar.</p>
+        <div class="contenedor">
+
+            <div class="titulo-seccion">
+                <h2>¿Qué puedes hacer con Meyaj?</h2>
+                <p>Conoce algunas de las funciones principales de la aplicación.</p>
+            </div>
+
+            <div class="caracteristicas">
+
+                <div class="tarjeta">
+                    <div class="tarjeta-icono">🔎</div>
+                    <h3>Explorar trabajos</h3>
+                    <p>
+                        Consulta las publicaciones disponibles y encuentra
+                        trabajos que se adapten a tus habilidades.
+                    </p>
+                </div>
+
+                <div class="tarjeta">
+                    <div class="tarjeta-icono">📝</div>
+                    <h3>Publicar servicios</h3>
+                    <p>
+                        Ofrece tus servicios y permite que otras personas
+                        conozcan el trabajo que realizas.
+                    </p>
+                </div>
+
+                <div class="tarjeta">
+                    <div class="tarjeta-icono">🤝</div>
+                    <h3>Conectar personas</h3>
+                    <p>
+                        Facilita el contacto entre quienes necesitan un
+                        servicio y quienes pueden realizarlo.
+                    </p>
+                </div>
+
+            </div>
         </div>
-        <div class="features-grid">
-          <article class="simple-card"><div class="card-icon">⌕</div><h3>Explorar trabajos</h3><p>Consulta publicaciones y utiliza categorías para encontrar trabajos que se adapten a tus habilidades.</p></article>
-          <article class="simple-card"><div class="card-icon">＋</div><h3>Publicar trabajos</h3><p>Agrega una descripción, fotografías, pago y ubicación para dar a conocer el servicio que necesitas.</p></article>
-          <article class="simple-card"><div class="card-icon">♙</div><h3>Perfil de usuario</h3><p>Registra tus datos, oficio y habilidades para que otras personas conozcan lo que puedes realizar.</p></article>
-          <article class="simple-card"><div class="card-icon">⌖</div><h3>Ubicación</h3><p>Selecciona la ubicación del trabajo y consulta dónde se necesita realizar el servicio.</p></article>
-          <article class="simple-card"><div class="card-icon">♧</div><h3>Notificaciones</h3><p>Recibe avisos relacionados con solicitudes y actualizaciones de tus trabajos.</p></article>
-          <article class="simple-card"><div class="card-icon">▤</div><h3>Administrar publicaciones</h3><p>Revisa tus publicaciones y consulta el avance de los trabajos desde la aplicación.</p></article>
-        </div>
-      </div>
     </section>
 
-    <section id="como-funciona">
-      <div class="container">
-        <div class="section-title">
-          <span class="overline">Cómo funciona</span>
-          <h2>Usar Meyaj es sencillo</h2>
-          <p>Solo necesitas seguir estos pasos para comenzar a utilizar la aplicación.</p>
+    <!-- Cómo funciona -->
+    <section class="como-funciona" id="como-funciona">
+        <div class="contenedor">
+
+            <div class="titulo-seccion">
+                <h2>¿Cómo funciona?</h2>
+                <p>Comenzar a utilizar Meyaj es muy sencillo.</p>
+            </div>
+
+            <div class="pasos">
+
+                <div class="paso">
+                    <div class="numero">1</div>
+                    <h3>Crea tu cuenta</h3>
+                    <p>
+                        Regístrate en la aplicación para comenzar
+                        a utilizar sus funciones.
+                    </p>
+                </div>
+
+                <div class="paso">
+                    <div class="numero">2</div>
+                    <h3>Busca o publica</h3>
+                    <p>
+                        Explora los trabajos disponibles o publica
+                        un servicio que puedas ofrecer.
+                    </p>
+                </div>
+
+                <div class="paso">
+                    <div class="numero">3</div>
+                    <h3>Conecta y trabaja</h3>
+                    <p>
+                        Contacta con otras personas y comienza
+                        a generar nuevas oportunidades.
+                    </p>
+                </div>
+
+            </div>
         </div>
-        <div class="steps">
-          <article class="simple-card"><div class="step-number">01</div><h3>Regístrate</h3><p>Crea tu cuenta y completa la información básica de tu perfil.</p></article>
-          <article class="simple-card"><div class="step-number">02</div><h3>Busca o publica</h3><p>Explora los trabajos disponibles o publica un servicio que necesites.</p></article>
-          <article class="simple-card"><div class="step-number">03</div><h3>Conecta</h3><p>Envía o recibe solicitudes y ponte en contacto para realizar el trabajo.</p></article>
-        </div>
-      </div>
     </section>
 
-    <section class="categories" id="categorias">
-      <div class="container">
-        <div class="section-title">
-          <span class="overline">Categorías</span>
-          <h2>Algunos servicios que puedes encontrar</h2>
-          <p>Meyaj permite publicar y buscar distintos tipos de trabajos y servicios.</p>
+    <!-- Categorías -->
+    <section id="categorias">
+        <div class="contenedor">
+
+            <div class="titulo-seccion">
+                <h2>Algunos servicios disponibles</h2>
+                <p>Encuentra diferentes tipos de trabajos y oficios.</p>
+            </div>
+
+            <div class="categorias">
+
+                <div class="categoria">
+                    <span>🧹</span>
+                    <strong>Limpieza</strong>
+                </div>
+
+                <div class="categoria">
+                    <span>🌱</span>
+                    <strong>Jardinería</strong>
+                </div>
+
+                <div class="categoria">
+                    <span>🔧</span>
+                    <strong>Reparaciones</strong>
+                </div>
+
+                <div class="categoria">
+                    <span>🎨</span>
+                    <strong>Pintura</strong>
+                </div>
+
+                <div class="categoria">
+                    <span>🚿</span>
+                    <strong>Plomería</strong>
+                </div>
+
+                <div class="categoria">
+                    <span>⚡</span>
+                    <strong>Electricidad</strong>
+                </div>
+
+                <div class="categoria">
+                    <span>🏠</span>
+                    <strong>Servicios del hogar</strong>
+                </div>
+
+                <div class="categoria">
+                    <span>🛠️</span>
+                    <strong>Otros oficios</strong>
+                </div>
+
+            </div>
         </div>
-        <div class="categories-grid">
-          <div class="category"><div class="card-icon">✦</div><strong>Limpieza</strong><small>Casas y oficinas</small></div>
-          <div class="category"><div class="card-icon">❋</div><strong>Jardinería</strong><small>Patios y jardines</small></div>
-          <div class="category"><div class="card-icon">🔧</div><strong>Plomería</strong><small>Tuberías y fugas</small></div>
-          <div class="category"><div class="card-icon">ϟ</div><strong>Electricidad</strong><small>Instalaciones</small></div>
-          <div class="category"><div class="card-icon">▰</div><strong>Mudanzas</strong><small>Traslados y carga</small></div>
-          <div class="category"><div class="card-icon">▣</div><strong>Mandados</strong><small>Compras y entregas</small></div>
-          <div class="category"><div class="card-icon">▤</div><strong>Clases</strong><small>Tutorías</small></div>
-          <div class="category"><div class="card-icon">⚙</div><strong>Reparaciones</strong><small>Varios oficios</small></div>
-        </div>
-      </div>
     </section>
 
-    <section class="download-area" id="descargar">
-      <div class="container">
-        <div class="download-box">
-          <h2>Descarga Meyaj</h2>
-          <p>Instala la aplicación en tu dispositivo Android y comienza a buscar o publicar trabajos.</p>
-          <img class="qr-image" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fsoyelmaguito.github.io%2Fdescargarapp%2Fapp-release.apk" alt="Código QR para descargar Meyaj">
-          <p>Escanea el código QR con tu celular o descarga el archivo directamente.</p>
-          <a class="button" href="app-release.apk" download>Descargar APK</a>
-          <div class="small-note">Requiere Android 5.0 o superior.</div>
+    <!-- Descargar -->
+    <section class="descarga" id="descargar">
+        <div class="contenedor">
+
+            <div class="descarga-contenido">
+
+                <h2>Descarga Meyaj</h2>
+
+                <p>
+                    Comienza a utilizar la aplicación y descubre
+                    nuevas oportunidades de trabajo.
+                </p>
+
+                <div class="qr">
+                    <img
+                        src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=https%3A%2F%2Fsoyelmaguito.github.io%2Fdescargarapp%2Fapp-release.apk"
+                        alt="Código QR para descargar Meyaj">
+                </div>
+
+                <p>Escanea el código QR con tu celular Android.</p>
+
+                <a href="app-release.apk" class="boton" download>
+                    Descargar APK
+                </a>
+
+                <p class="nota">
+                    Compatible con dispositivos Android.
+                </p>
+
+            </div>
         </div>
-      </div>
     </section>
-  </main>
 
-  <footer>
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-brand">
-          <a class="brand" href="#inicio">
-            <img src="https://raw.githubusercontent.com/SoyElMaguito/descargarapp/main/icono_meyaj_color_foreground.png" alt="Logo de Meyaj">
-            <span>Meyaj</span>
-          </a>
-          <p>Una aplicación creada para conectar a personas que buscan servicios con quienes ofrecen su trabajo en Mérida, Yucatán.</p>
+    <!-- Pie de página -->
+    <footer>
+        <div class="contenedor">
+
+            <div class="footer-contenido">
+
+                <div class="footer-descripcion">
+                    <a href="#inicio" class="logo">
+                        <img src="https://raw.githubusercontent.com/SoyElMaguito/descargarapp/main/icono_meyaj_color_foreground.png" alt="Logo Meyaj">
+                        Mey<span>aj</span>
+                    </a>
+
+                    <p>
+                        Una aplicación que busca conectar a las personas
+                        con oportunidades de trabajo y servicios.
+                    </p>
+                </div>
+
+                <div class="footer-enlaces">
+                    <h3>Explorar</h3>
+                    <a href="#caracteristicas">Características</a>
+                    <a href="#como-funciona">Cómo funciona</a>
+                    <a href="#categorias">Categorías</a>
+                </div>
+
+                <div class="footer-enlaces">
+                    <h3>Aplicación</h3>
+                    <a href="#descargar">Descargar APK</a>
+                    <a href="#inicio">Inicio</a>
+                </div>
+
+            </div>
+
+            <div class="copyright">
+                © <span id="anio"></span> Meyaj. Todos los derechos reservados.
+                <br>
+                Conecta, trabaja y crece con Meyaj.
+            </div>
+
         </div>
-        <div><h3>Secciones</h3><ul><li><a href="#caracteristicas">Características</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#categorias">Categorías</a></li></ul></div>
-        <div><h3>Descarga</h3><ul><li><a href="#descargar">Descargar aplicación</a></li><li><a href="app-release.apk" download>Archivo APK</a></li></ul></div>
-      </div>
-      <div class="copyright">
-        <span>© <span id="year"></span> Meyaj. Todos los derechos reservados.</span>
-        <span>Proyecto desarrollado en Mérida, Yucatán.</span>
-      </div>
-    </div>
-  </footer>
+    </footer>
 
-  <script>
-    const menuButton = document.getElementById('menu-button');
-    const navLinks = document.getElementById('nav-links');
-    menuButton.addEventListener('click', () => {
-      const opened = navLinks.classList.toggle('open');
-      menuButton.setAttribute('aria-expanded', String(opened));
-      menuButton.textContent = opened ? '×' : '☰';
-    });
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuButton.setAttribute('aria-expanded', 'false');
-        menuButton.textContent = '☰';
-      });
-    });
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+    <script>
+        // Menú para dispositivos móviles
+        const menu = document.getElementById("menu");
+        const enlaces = document.getElementById("enlaces");
+
+        menu.addEventListener("click", function () {
+            enlaces.classList.toggle("mostrar");
+        });
+
+        // Cerrar menú al seleccionar una opción
+        document.querySelectorAll(".enlaces a").forEach(function (enlace) {
+            enlace.addEventListener("click", function () {
+                enlaces.classList.remove("mostrar");
+            });
+        });
+
+        // Año automático
+        document.getElementById("anio").textContent =
+            new Date().getFullYear();
+    </script>
+
 </body>
 </html>

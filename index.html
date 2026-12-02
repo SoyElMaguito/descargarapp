@@ -76,11 +76,11 @@
             object-fit: contain;
         }
 
-        .logo .nombre-logo {
+        .nombre-logo {
             color: var(--texto);
         }
 
-        .logo .nombre-logo span {
+        .nombre-logo span {
             color: var(--naranja);
         }
 
@@ -165,7 +165,6 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            min-width: 0;
         }
 
         .captura-app {
@@ -359,6 +358,60 @@
             height: 100%;
         }
 
+        /* Notificación de descarga */
+
+        .notificacion {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            background: #252525;
+            border: 1px solid #414141;
+            border-left: 4px solid var(--naranja);
+            border-radius: 10px;
+            padding: 16px 20px;
+            width: min(350px, calc(100% - 40px));
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+
+        .notificacion.mostrar {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .notificacion-icono {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--naranja);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .notificacion-texto strong {
+            display: block;
+            color: white;
+            font-size: 14px;
+        }
+
+        .notificacion-texto span {
+            display: block;
+            color: var(--gris);
+            font-size: 12px;
+        }
+
         /* Pie de página */
 
         footer {
@@ -532,7 +585,6 @@
                 </p>
             </div>
 
-            <!-- Captura de la aplicación -->
             <div class="telefono-contenedor">
                 <img
                     class="captura-app"
@@ -719,14 +771,17 @@
 
                 <div class="qr">
                     <img
-                        src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=https%3A%2F%2Fsoyelmaguito.github.io%2Fdescargarapp%2FMeyaj.apk"
+                        src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=https%3A%2F%2Fgithub.com%2FSoyElMaguito%2Fdescargarapp%2Fraw%2Frefs%2Fheads%2Fmain%2FMeyaj.apk"
                         alt="Código QR para descargar Meyaj">
                 </div>
 
                 <p>Escanea el código QR con tu celular Android.</p>
 
-                <a href="Meyaj.apk" class="boton" download>
-                    Descargar APK
+                <a
+                    href="https://github.com/SoyElMaguito/descargarapp/raw/refs/heads/main/Meyaj.apk"
+                    class="boton"
+                    id="boton-descarga">
+                    <span>⬇</span> Descargar APK
                 </a>
 
                 <p class="nota">
@@ -736,6 +791,15 @@
             </div>
         </div>
     </section>
+
+    <!-- Notificación visual -->
+    <div class="notificacion" id="notificacion">
+        <div class="notificacion-icono">⬇</div>
+        <div class="notificacion-texto">
+            <strong>Descarga de Meyaj iniciada</strong>
+            <span>Tu aplicación se está descargando.</span>
+        </div>
+    </div>
 
     <!-- Pie de página -->
     <footer>
@@ -793,6 +857,21 @@
             enlace.addEventListener("click", function () {
                 enlaces.classList.remove("mostrar");
             });
+        });
+
+        // Notificación visual al iniciar la descarga
+        const botonDescarga = document.getElementById("boton-descarga");
+        const notificacion = document.getElementById("notificacion");
+        let temporizadorNotificacion;
+
+        botonDescarga.addEventListener("click", function () {
+            notificacion.classList.add("mostrar");
+
+            clearTimeout(temporizadorNotificacion);
+
+            temporizadorNotificacion = setTimeout(function () {
+                notificacion.classList.remove("mostrar");
+            }, 4500);
         });
 
         // Año automático
